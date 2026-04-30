@@ -1,0 +1,25 @@
+{
+  "sidebar": {
+    "title": "Doctor Dashboard",
+    "dashboard": "Dashboard",
+    "appointments": "Appointments",
+    "patients": "Patients"
+  },
+  "patient": {
+    "details": "Patient Details",
+    "name": "Name",
+    "contact": "Contact",
+    "department": "Department",
+    "date": "Date",
+    "session": "Session",
+    "status": "Status",
+    "action": "Action",
+    "confirm": "Confirm",
+    "confirmed": "Confirmed",
+    "cancel": "Cancel",
+    "confirmAppointment": "Confirm Appointment",
+    "selectTime": "Please select a time slot!",
+    "confirmedFor": "✅ Appointment confirmed for {{name}}",
+    "failedConfirm": "❌ Failed to confirm appointment"
+  }
+}

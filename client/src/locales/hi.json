@@ -1,0 +1,25 @@
+{
+  "sidebar": {
+    "title": "डॉक्टर डैशबोर्ड",
+    "dashboard": "डैशबोर्ड",
+    "appointments": "अपॉइंटमेंट",
+    "patients": "मरीज"
+  },
+  "patient": {
+    "details": "मरीज की जानकारी",
+    "name": "नाम",
+    "contact": "संपर्क",
+    "department": "विभाग",
+    "date": "तारीख",
+    "session": "सेशन",
+    "status": "स्थिति",
+    "action": "कार्रवाई",
+    "confirm": "पुष्टि करें",
+    "confirmed": "पुष्ट",
+    "cancel": "रद्द करें",
+    "confirmAppointment": "अपॉइंटमेंट की पुष्टि करें",
+    "selectTime": "कृपया एक समय स्लॉट चुनें!",
+    "confirmedFor": "✅ अपॉइंटमेंट {{name}} के लिए पुष्टि हो गई",
+    "failedConfirm": "❌ अपॉइंटमेंट की पुष्टि असफल रही"
+  }
+}
