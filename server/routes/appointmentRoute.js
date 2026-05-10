@@ -30,17 +30,19 @@ router.get("/confirmed", async (req, res) => {
 });
 
 
-router.get("/patient/:contact", async (req, res) => {
+router.get("/patient/:patientId", async (req, res) => {
   try {
     const appointments = await Appointment.find({
-      contact: req.params.contact
+      patientId: req.params.patientId
     }).sort({ createdAt: -1 });
 
     res.json(appointments);
+
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
+
 
 // ✅ POST new appointment (with slot validation)
 router.post("/", async (req, res) => {
@@ -74,13 +76,19 @@ router.post("/", async (req, res) => {
 // ✅ CONFIRM appointment
 router.put("/:id/confirm", async (req, res) => {
   try {
+    const { session } = req.body;
+
     const updated = await Appointment.findByIdAndUpdate(
       req.params.id,
-      { status: "confirmed" },
+      {
+        status: "confirmed",
+        session: session,
+      },
       { new: true }
     );
 
     res.json(updated);
+
   } catch (err) {
     res.status(400).json({ error: err.message });
   }

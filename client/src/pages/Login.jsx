@@ -21,18 +21,29 @@ const Login = () => {
 
       const user = res.data.user;
 
+      // ✅ Save everything to localStorage
       localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(user));
 
-      // ✅ CORRECT LOGIC (IMPORTANT)
+      localStorage.setItem(
+        "user",
+        JSON.stringify(user)
+      );
+
+      // ✅ IMPORTANT FIX
+      localStorage.setItem(
+        "contact",
+        user.phone
+      );
+
+      // ✅ Redirect logic
       if (user.role === "doctor") {
         if (!user.isProfileComplete) {
-          navigate("/doctor/profile"); // 🔥 go to profile first
+          navigate("/doctor/profile");
         } else {
-          navigate("/docdash"); // 🔥 dashboard after completion
+          navigate("/docdash");
         }
       } else {
-        navigate("/udash"); // patient
+        navigate("/udash");
       }
 
     } catch (error) {
@@ -50,7 +61,6 @@ const Login = () => {
 
         <form onSubmit={handleSubmit}>
 
-          {/* Role Selection (UI only, not used in logic now) */}
           <div className="role-section">
             <label>
               <input

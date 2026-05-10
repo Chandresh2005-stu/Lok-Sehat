@@ -67,7 +67,7 @@ const UserDashboard = () => {
 
         {/* Topbar */}
         <div className="topbar d-flex justify-content-between align-items-center p-3">
-          <h3 className="mb-0 fw-bold">Welcome, Patient 👋</h3>
+          <h3 className="mb-0 fw-bold">Welcome, Patient </h3>
 
           <div className="d-flex align-items-center gap-3">
             <input

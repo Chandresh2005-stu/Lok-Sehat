@@ -4,36 +4,52 @@ import axios from "axios";
 const Profile = () => {
   const [appointments, setAppointments] = useState([]);
 
-  // 🔥 TEMP: replace later with logged-in user
-  const contact = "9999999999";
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const patientId = user?._id;
+
+  const fetchAppointments = async () => {
+    try {
+      if (!patientId) {
+        console.log("No patient ID found");
+        return;
+      }
+
+      const res = await axios.get(
+        `http://localhost:5000/api/appointments/patient/${patientId}`
+      );
+
+      console.log(res.data);
+
+      setAppointments(res.data);
+
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   useEffect(() => {
-    const fetchAppointments = async () => {
-      try {
-        const res = await axios.get(
-          `http://localhost:5000/api/appointments/patient/${contact}`
-        );
-        setAppointments(res.data);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-
     fetchAppointments();
-  }, []);
+
+  }, [patientId]);
 
   const getStatusText = (status) => {
-    switch (status) {
+    switch (status?.toLowerCase()) {
       case "pending":
         return "⏳ Pending";
+
       case "confirmed":
         return "✅ Confirmed";
+
       case "rejected":
         return "❌ Rejected";
+
       case "completed":
         return "🏥 Attended";
+
       case "cancelled":
         return "🚫 Cancelled";
+
       default:
         return status;
     }
@@ -56,14 +72,14 @@ const Profile = () => {
         </thead>
 
         <tbody>
-          {appointments.length ? (
+          {appointments.length > 0 ? (
             appointments.map((a, i) => (
               <tr key={a._id}>
                 <td>{i + 1}</td>
                 <td>{a.name}</td>
                 <td>{a.date}</td>
                 <td>{a.department}</td>
-                <td>{a.session}</td>
+                <td>{a.session || "-"}</td>
                 <td>{getStatusText(a.status)}</td>
               </tr>
             ))

@@ -36,8 +36,16 @@ const Registration = () => {
       const user = res.data.user;
 
       localStorage.setItem("token", res.data.token);
-      localStorage.setItem("user", JSON.stringify(user));
 
+localStorage.setItem(
+  "user",
+  JSON.stringify(user)
+);
+
+localStorage.setItem(
+  "contact",
+  user.phone
+);
       setMessage("✅ Registered & Logged in");
 
       // ✅ FIXED REDIRECT LOGIC
