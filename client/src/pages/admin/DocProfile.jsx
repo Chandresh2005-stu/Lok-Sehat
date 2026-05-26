@@ -43,7 +43,7 @@ const DocProfile = () => {
       navigate("/docdash");
 
     } catch (error) {
-      setMessage("❌ Error saving profile");
+      setMessage("Error saving profile");
     }
   };
 

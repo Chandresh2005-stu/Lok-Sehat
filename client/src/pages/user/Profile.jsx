@@ -3,26 +3,18 @@ import axios from "axios";
 
 const Profile = () => {
   const [appointments, setAppointments] = useState([]);
-
   const user = JSON.parse(localStorage.getItem("user"));
-
   const patientId = user?._id;
 
   const fetchAppointments = async () => {
     try {
-      if (!patientId) {
-        console.log("No patient ID found");
-        return;
-      }
+      if (!patientId) return;
 
       const res = await axios.get(
         `http://localhost:5000/api/appointments/patient/${patientId}`
       );
 
-      console.log(res.data);
-
       setAppointments(res.data);
-
     } catch (err) {
       console.error(err);
     }
@@ -30,34 +22,28 @@ const Profile = () => {
 
   useEffect(() => {
     fetchAppointments();
-
   }, [patientId]);
 
   const getStatusText = (status) => {
     switch (status?.toLowerCase()) {
       case "pending":
-        return "⏳ Pending";
-
+        return "Pending";
       case "confirmed":
-        return "✅ Confirmed";
-
+        return "Confirmed";
       case "rejected":
-        return "❌ Rejected";
-
+        return "Rejected";
       case "completed":
-        return "🏥 Attended";
-
+        return "Attended";
       case "cancelled":
-        return "🚫 Cancelled";
-
+        return "Cancelled";
       default:
-        return status;
+        return status || "-";
     }
   };
 
   return (
     <div className="p-4">
-      <h2>Patient Dashboard</h2>
+      <h2>My Appointments</h2>
 
       <table className="table">
         <thead className="table-primary">

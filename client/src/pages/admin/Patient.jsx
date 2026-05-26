@@ -1,6 +1,17 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
+const timeSlots = [
+  "09:00-09:30 AM",
+  "10:00-10:30 AM",
+  "11:00-11:30 AM",
+  "12:00-12:30 PM",
+  "04:00-04:30 PM",
+  "05:00-05:30 PM",
+  "06:00-06:30 PM",
+  "07:00-07:30 PM",
+];
+
 const Patient = () => {
   const [patients, setPatients] = useState([]);
   const [showModal, setShowModal] = useState(false);
@@ -9,12 +20,8 @@ const Patient = () => {
 
   const fetchAppointments = async () => {
     try {
-      const res = await axios.get(
-        "http://localhost:5000/api/appointments"
-      );
-
+      const res = await axios.get("http://localhost:5000/api/appointments");
       setPatients(res.data);
-
     } catch (err) {
       console.error(err);
     }
@@ -30,10 +37,6 @@ const Patient = () => {
     setShowModal(true);
   };
 
-  const handleTimeClick = (time) => {
-    setSelectedTime(time);
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -44,32 +47,24 @@ const Patient = () => {
     try {
       await axios.put(
         `http://localhost:5000/api/appointments/${selectedPatient._id}/confirm`,
-        {
-          session: selectedTime,
-        }
+        { session: selectedTime }
       );
 
-      alert(
-        `✅ Appointment confirmed for ${selectedPatient.name}`
-      );
-
+      alert(`Appointment confirmed for ${selectedPatient.name}`);
       setShowModal(false);
       setSelectedPatient(null);
       setSelectedTime("");
-
       fetchAppointments();
-
     } catch (err) {
       console.error(err);
-      alert("❌ Failed to confirm appointment");
+      alert("Failed to confirm appointment");
     }
   };
 
   return (
     <div className="appointment-container">
       <div className="appointment-card">
-
-        <h2 className="title">🧾 Patient Details</h2>
+        <h2 className="title">Patient Details</h2>
 
         <table className="table">
           <thead>
@@ -91,11 +86,8 @@ const Patient = () => {
                 <td>{p.contact}</td>
                 <td>{p.department}</td>
                 <td>{p.date}</td>
-
                 <td>{p.session || "-"}</td>
-
                 <td>{p.status || "pending"}</td>
-
                 <td>
                   {p.status !== "confirmed" ? (
                     <button
@@ -112,75 +104,48 @@ const Patient = () => {
             ))}
           </tbody>
         </table>
-
       </div>
 
       {showModal && (
         <div className="modal-overlay">
           <div className="modal-content">
-
-            <h2 className="title">📅 Confirm Appointment</h2>
+            <h2 className="title">Confirm Appointment</h2>
 
             <p>
-              <strong>Patient:</strong>{" "}
-              {selectedPatient.name}
+              <strong>Patient:</strong> {selectedPatient.name}
             </p>
-
             <p>
-              <strong>Date:</strong>{" "}
-              {selectedPatient.date}
+              <strong>Date:</strong> {selectedPatient.date}
             </p>
-
             <p>
-              <strong>Department:</strong>{" "}
-              {selectedPatient.department}
+              <strong>Department:</strong> {selectedPatient.department}
             </p>
 
             <label>Select Time Slot:</label>
 
             <div className="time-grid">
-              {[
-                "09:00 AM",
-                "10:00 AM",
-                "11:00 AM",
-                "12:00 PM",
-                "04:00 PM",
-                "05:00 PM",
-                "06:00 PM",
-                "07:00 PM",
-              ].map((time) => (
+              {timeSlots.map((time) => (
                 <button
                   key={time}
                   type="button"
-                  className={`time-btn ${
-                    selectedTime === time ? "active" : ""
-                  }`}
-                  onClick={() => handleTimeClick(time)}
+                  className={`time-btn ${selectedTime === time ? "active" : ""}`}
+                  onClick={() => setSelectedTime(time)}
                 >
                   {time}
                 </button>
               ))}
             </div>
 
-            <button
-              className="submit-btn"
-              onClick={handleSubmit}
-            >
+            <button className="submit-btn" onClick={handleSubmit}>
               Confirm
             </button>
 
             <button
-              className="submit-btn"
-              style={{
-                background: "#ccc",
-                color: "#000",
-                marginTop: "10px",
-              }}
+              className="submit-btn secondary-btn"
               onClick={() => setShowModal(false)}
             >
               Cancel
             </button>
-
           </div>
         </div>
       )}
