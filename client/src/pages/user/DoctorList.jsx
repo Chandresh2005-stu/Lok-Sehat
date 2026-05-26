@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom"; // ✅ added
+import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
 const DoctorList = () => {
   const { specialization } = useParams();
-  const navigate = useNavigate(); // ✅ added
+  const navigate = useNavigate();
   const decodedSpecialization = decodeURIComponent(specialization);
 
   const [doctors, setDoctors] = useState([]);
@@ -18,7 +18,7 @@ const DoctorList = () => {
         );
         setDoctors(res.data);
       } catch (error) {
-        console.error("Error fetching doctors");
+        console.error("Error fetching doctors", error);
       } finally {
         setLoading(false);
       }
@@ -29,10 +29,7 @@ const DoctorList = () => {
 
   return (
     <div className="doclist-container">
-
-      <h2 className="doclist-title">
-        {decodedSpecialization} Specialists
-      </h2>
+      <h2 className="doclist-title">{decodedSpecialization} Specialists</h2>
 
       {loading && <p className="center-text">Loading doctors...</p>}
 
@@ -43,32 +40,34 @@ const DoctorList = () => {
       <div className="doclist-grid">
         {doctors.map((doc) => (
           <div key={doc._id} className="doc-card">
-
-            <div className="doc-avatar">👨‍⚕️</div>
+            <div className="doc-avatar">Dr</div>
 
             <h4>{doc.name}</h4>
             <p className="doc-spec">{doc.specialization}</p>
 
-            <p><strong>Hospital:</strong> {doc.hospital}</p>
-            <p><strong>Experience:</strong> {doc.experience} yrs</p>
-            <p><strong>Fees:</strong> ₹{doc.fees}</p>
+            <p>
+              <strong>Hospital:</strong> {doc.hospital}
+            </p>
+            <p>
+              <strong>Experience:</strong> {doc.experience} yrs
+            </p>
+            <p>
+              <strong>Fees:</strong> Rs. {doc.fees}
+            </p>
 
-            {/* 🔥 UPDATED BUTTON */}
             <button
               className="doc-btn"
               onClick={() =>
                 navigate("/udash/appo", {
-                  state: { doctor: doc }
+                  state: { doctor: doc },
                 })
               }
             >
               Book Appointment
             </button>
-
           </div>
         ))}
       </div>
-
     </div>
   );
 };

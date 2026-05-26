@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
+import AuthMedicalIllustration from "../components/AuthMedicalIllustration";
+import logo from "../assets/logo.jpg";
 
 const Registration = () => {
   const [formData, setFormData] = useState({
@@ -9,7 +11,7 @@ const Registration = () => {
     phone: "",
     password: "",
     confirmPassword: "",
-    role: "patient"
+    role: "patient",
   });
 
   const [message, setMessage] = useState("");
@@ -23,7 +25,7 @@ const Registration = () => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
-      setMessage("❌ Passwords do not match");
+      setMessage("Passwords do not match");
       return;
     }
 
@@ -36,142 +38,156 @@ const Registration = () => {
       const user = res.data.user;
 
       localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("contact", user.phone);
+      setMessage("Registered and logged in");
 
-localStorage.setItem(
-  "user",
-  JSON.stringify(user)
-);
-
-localStorage.setItem(
-  "contact",
-  user.phone
-);
-      setMessage("✅ Registered & Logged in");
-
-      // ✅ FIXED REDIRECT LOGIC
       if (user.role === "doctor") {
         if (!user.isProfileComplete) {
-          navigate("/doctor/profile"); // 🔥 go to profile page
+          navigate("/doctor/profile");
         } else {
           navigate("/docdash");
         }
       } else {
         navigate("/udash");
       }
-
     } catch (error) {
-      setMessage(error.response?.data?.message || "❌ Error registering");
+      setMessage(error.response?.data?.message || "Error registering");
     }
   };
 
   return (
-    <div className="register-container">
-      <div className="register-card">
-        <h2 className="register-title">Lok Sehat</h2>
-        <p className="register-subtitle">Create your account to continue</p>
+    <main className="auth-page">
+      <section className="auth-shell auth-shell-register">
+        <div className="auth-visual-panel">
+          <div className="auth-visual-frame">
+            <AuthMedicalIllustration />
+          </div>
+        </div>
 
-        {message && <p className="register-message">{message}</p>}
+        <div className="auth-form-panel">
+          <div className="auth-brand">
+            <img src={logo} alt="Lok Sehat logo" className="auth-logo" />
+          </div>
 
-        <form onSubmit={handleSubmit} className="register-form">
+          <div className="auth-heading">
+            <h2>Create account</h2>
+            <p>Join Lok Sehat and continue to your healthcare dashboard.</p>
+          </div>
 
-          {/* Role Selection */}
-          <div style={{ marginBottom: "15px" }}>
-            <label>
+          {message && <p className="auth-message">{message}</p>}
+
+          <form onSubmit={handleSubmit} className="auth-form">
+            <div className="auth-role-group" aria-label="Select role">
+              <label
+                className={`auth-role-option ${
+                  formData.role === "patient" ? "active" : ""
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="role"
+                  value="patient"
+                  checked={formData.role === "patient"}
+                  onChange={handleChange}
+                />
+                Patient
+              </label>
+
+              <label
+                className={`auth-role-option ${
+                  formData.role === "doctor" ? "active" : ""
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="role"
+                  value="doctor"
+                  checked={formData.role === "doctor"}
+                  onChange={handleChange}
+                />
+                Doctor
+              </label>
+            </div>
+
+            <div className="auth-grid">
+              <label className="auth-field">
+                <span>Full name</span>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="John Doe"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                />
+              </label>
+
+              <label className="auth-field">
+                <span>Phone number</span>
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="+91 9876543210"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                />
+              </label>
+            </div>
+
+            <label className="auth-field">
+              <span>Email address</span>
               <input
-                type="radio"
-                name="role"
-                value="patient"
-                checked={formData.role === "patient"}
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                value={formData.email}
                 onChange={handleChange}
+                required
               />
-              Patient
             </label>
 
-            <label style={{ marginLeft: "20px" }}>
-              <input
-                type="radio"
-                name="role"
-                value="doctor"
-                checked={formData.role === "doctor"}
-                onChange={handleChange}
-              />
-              Doctor
-            </label>
-          </div>
+            <div className="auth-grid">
+              <label className="auth-field">
+                <span>Password</span>
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Create password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  required
+                />
+              </label>
 
-          <div className="form-group">
-            <label>Full Name</label>
-            <input
-              type="text"
-              name="name"
-              placeholder="John Doe"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-          </div>
+              <label className="auth-field">
+                <span>Confirm password</span>
+                <input
+                  type="password"
+                  name="confirmPassword"
+                  placeholder="Confirm password"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  required
+                />
+              </label>
+            </div>
 
-          <div className="form-group">
-            <label>Email Address</label>
-            <input
-              type="email"
-              name="email"
-              placeholder="you@example.com"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
+            <button type="submit" className="auth-submit">
+              Create account
+            </button>
+          </form>
 
-          <div className="form-group">
-            <label>Phone Number</label>
-            <input
-              type="tel"
-              name="phone"
-              placeholder="+91 9876543210"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Password</label>
-            <input
-              type="password"
-              name="password"
-              placeholder="********"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Confirm Password</label>
-            <input
-              type="password"
-              name="confirmPassword"
-              placeholder="********"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <button type="submit" className="register-button">
-            Create Account
-          </button>
-        </form>
-
-        <p className="register-footer">
-          Already have an account?{" "}
-          <Link to="/" className="login-link">
-            Login here
-          </Link>
-        </p>
-      </div>
-    </div>
+          <p className="auth-footer">
+            Already have an account?{" "}
+            <Link to="/" className="auth-link">
+              Login
+            </Link>
+          </p>
+        </div>
+      </section>
+    </main>
   );
 };
 
